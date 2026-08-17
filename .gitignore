@@ -2,6 +2,8 @@
 
 # dependencies
 node_modules/
+/.pnp
+.pnp.js
 
 # Expo
 .expo/
@@ -9,7 +11,7 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native builds & credentials
 .kotlin/
 *.orig.*
 *.jks
@@ -17,27 +19,47 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.keystore
 
 # Metro
 .metro-health-check*
 
-# debug
+# debug & logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
 
-# macOS
+# OS generated files
 .DS_Store
 *.pem
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# local env files
+# Environment variables & secrets
+.env
 .env*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 
-example
+# IDEs and editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.claude/
 
-# generated native folders
+# Generated native folders
 /ios
 /android
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,56 +1,56 @@
-# Welcome to your Expo app 👋
+# Flexora 📱
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern mobile application built with [Expo](https://expo.dev) and [React Native](https://reactnative.dev/).
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- **Cross-Platform**: Universal support for iOS, Android, and Web powered by Expo Router.
+- **Modern UI**: Polished screens with clean layout, animations, and custom components.
+- **Authentication & User Management**: In-app authentication and state store.
+- **File-based Routing**: Easy navigation with `expo-router`.
 
-   ```bash
-   npm install
-   ```
+## 🚀 Getting Started
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Install Dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Start the Development Server
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 3. Running on Platforms
 
-## Learn more
+In the terminal output, choose how you'd like to test the app:
+- Press `a` for **Android Emulator / Device**
+- Press `i` for **iOS Simulator**
+- Press `w` for **Web**
+- Scan the QR code using the **Expo Go** app on your physical mobile device.
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📁 Project Structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+├── src/
+│   ├── app/            # File-based routing and application screens
+│   ├── components/     # Reusable UI components
+│   ├── constants/      # App constants, mock stores, theme colors
+│   └── hooks/          # Custom React hooks
+├── assets/             # Images, fonts, and static assets
+├── app.json            # Expo configuration
+├── package.json        # Project dependencies and scripts
+└── tsconfig.json       # TypeScript configuration
+```
 
-## Join the community
+## 🛠 Tech Stack
 
-Join our community of developers creating universal apps.
+- **Framework**: Expo (SDK 57)
+- **Library**: React Native 0.86 / React 19
+- **Navigation**: Expo Router
+- **Language**: TypeScript
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+Developed by [Mansoor Shaik](https://github.com/MansoorShaik12)
