@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "MyFirstMobileApp",
-    "slug": "MyFirstMobileApp",
+    "name": "Flexora Black",
+    "slug": "FlexoraBlack",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

@@ -81,12 +81,12 @@ const styles = StyleSheet.create({
   },
   targetText: {
     fontSize: 9,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   labelText: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     marginTop: 4,
     textTransform: "uppercase",
   },

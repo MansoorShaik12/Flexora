@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
+  Image,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { addUser } from "@/constants/usersStore";
@@ -92,30 +93,41 @@ export default function Register() {
         <View style={styles.mobileContainer}>
           {/* Logo Header */}
           <View style={styles.logoSection}>
+            <View style={styles.logoImageContainer}>
+              <Image
+                source={require("@/assets/images/logo.png")}
+                style={styles.logoImage}
+                resizeMode="contain"
+              />
+            </View>
             <View style={styles.logoWrapper}>
-              <View style={styles.logoBadge}>
-                <Text style={styles.logoBadgeText}>F</Text>
-              </View>
               <Text style={styles.brandTitle}>
-                FLEXORA<Text style={styles.brandAccent}>.</Text>
+                FLEXORA <Text style={styles.brandAccent}>BLACK</Text>
+                <Text style={styles.brandDot}>.</Text>
               </Text>
             </View>
 
-            {/* Logo Image Placeholder Box */}
-            <View style={styles.logoImagePlaceholder}>
-              <Text style={styles.placeholderLabel}>LOGO IMAGE</Text>
+            {/* Founder & Head Coach Styled Subtitle */}
+            <View style={styles.founderSection}>
+              <View style={styles.founderLine} />
+              <View style={styles.founderCard}>
+                <Text style={styles.founderRole}>FOUNDER & HEAD COACH</Text>
+                <Text style={styles.founderName}>Mohammed Sufiyan Zabi</Text>
+              </View>
+              <View style={styles.founderLine} />
             </View>
 
+            {/* Tagline */}
             <Text style={styles.taglineText}>
-              Transform Your Body, Master Your Mind
+              Elite Transformation & Mindset Architecture
             </Text>
           </View>
 
           {/* Card Container */}
           <View style={styles.cardContainer}>
-            <Text style={styles.cardHeading}>CREATE YOUR FLEXORA ACCOUNT.</Text>
+            <Text style={styles.cardHeading}>CREATE YOUR FLEXORA BLACK ACCOUNT</Text>
             <Text style={styles.cardSubheading}>
-              Start your transformation today.
+              Join the premier private fitness experience.
             </Text>
 
             {/* Full Name */}
@@ -125,7 +137,7 @@ export default function Register() {
               </Text>
               <TextInput
                 placeholder="e.g. Alex Morgan"
-                placeholderTextColor="#6E8A8C"
+                placeholderTextColor="#7E7767"
                 value={name}
                 onChangeText={(text) => {
                   setName(text);
@@ -148,7 +160,7 @@ export default function Register() {
               </Text>
               <TextInput
                 placeholder="e.g. alex@flexora.com"
-                placeholderTextColor="#6E8A8C"
+                placeholderTextColor="#7E7767"
                 value={email}
                 onChangeText={(text) => {
                   setEmail(text);
@@ -171,7 +183,7 @@ export default function Register() {
               <Text style={styles.inputLabel}>Phone Number (Optional)</Text>
               <TextInput
                 placeholder="e.g. +1 (555) 019-2834"
-                placeholderTextColor="#6E8A8C"
+                placeholderTextColor="#7E7767"
                 value={phone}
                 onChangeText={setPhone}
                 keyboardType="phone-pad"
@@ -187,7 +199,7 @@ export default function Register() {
               <View style={styles.passwordWrapper}>
                 <TextInput
                   placeholder="At least 6 characters"
-                  placeholderTextColor="#6E8A8C"
+                  placeholderTextColor="#7E7767"
                   value={password}
                   onChangeText={(text) => {
                     setPassword(text);
@@ -207,7 +219,7 @@ export default function Register() {
                   <FlexoraIcon
                     name={showPassword ? "eye-off" : "eye"}
                     size={16}
-                    color="#9FB8BA"
+                    color="#D4AF37"
                   />
                 </TouchableOpacity>
               </View>
@@ -224,7 +236,7 @@ export default function Register() {
               <View style={styles.passwordWrapper}>
                 <TextInput
                   placeholder="Re-enter your password"
-                  placeholderTextColor="#6E8A8C"
+                  placeholderTextColor="#7E7767"
                   value={confirmPassword}
                   onChangeText={(text) => {
                     setConfirmPassword(text);
@@ -245,7 +257,7 @@ export default function Register() {
                   <FlexoraIcon
                     name={showConfirmPassword ? "eye-off" : "eye"}
                     size={16}
-                    color="#9FB8BA"
+                    color="#D4AF37"
                   />
                 </TouchableOpacity>
               </View>
@@ -313,7 +325,7 @@ export default function Register() {
 const styles = StyleSheet.create({
   screenBackground: {
     flex: 1,
-    backgroundColor: "#0B2A2E",
+    backgroundColor: "#000000",
   },
   scrollContent: {
     flexGrow: 1,
@@ -334,76 +346,112 @@ const styles = StyleSheet.create({
   logoWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 10,
     marginBottom: 8,
   },
-  logoBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: "#F5811E",
+  logoImageContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: "#0D0D0D",
     justifyContent: "center",
     alignItems: "center",
+    borderWidth: 2,
+    borderColor: "#D4AF37",
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 6,
+    marginBottom: 10,
+    overflow: "hidden",
   },
-  logoBadgeText: {
-    color: "#FFFFFF",
-    fontSize: 20,
-    fontWeight: "900",
+  logoImage: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
   },
   brandTitle: {
-    fontSize: 26,
-    fontWeight: "800",
+    fontSize: 24,
+    fontWeight: "900",
     color: "#FFFFFF",
-    letterSpacing: 2,
+    letterSpacing: 3,
   },
   brandAccent: {
-    color: "#F5811E",
+    color: "#D4AF37",
   },
-  logoImagePlaceholder: {
-    width: 140,
-    height: 36,
-    backgroundColor: "#3a3a3a",
-    borderRadius: 8,
-    justifyContent: "center",
+  brandDot: {
+    color: "#FFD700",
+  },
+  founderSection: {
+    flexDirection: "row",
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#1E4C50",
-    marginBottom: 8,
+    marginVertical: 10,
+    width: "100%",
+    justifyContent: "center",
+    gap: 8,
   },
-  placeholderLabel: {
-    color: "#9FB8BA",
-    fontSize: 10,
+  founderLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: "#332A15",
+  },
+  founderCard: {
+    backgroundColor: "#12100A",
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "#D4AF3755",
+    alignItems: "center",
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+  },
+  founderRole: {
+    color: "#D4AF37",
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 1.5,
+    textTransform: "uppercase",
+  },
+  founderName: {
+    color: "#FFFFFF",
+    fontSize: 12,
     fontWeight: "700",
-    letterSpacing: 1,
+    letterSpacing: 0.5,
+    marginTop: 1,
   },
   taglineText: {
-    fontSize: 12,
-    color: "#9FB8BA",
+    fontSize: 11,
+    color: "#C5BFB0",
     textAlign: "center",
+    letterSpacing: 0.5,
   },
   cardContainer: {
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     borderRadius: 16,
     padding: 24,
     borderWidth: 1,
-    borderColor: "#1E4C50",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
+    borderColor: "#2E2718",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.6,
+    shadowRadius: 16,
     elevation: 8,
   },
   cardHeading: {
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: 14,
+    fontWeight: "800",
     color: "#FFFFFF",
     letterSpacing: 0.5,
     textTransform: "uppercase",
     marginBottom: 4,
   },
   cardSubheading: {
-    fontSize: 13,
-    color: "#9FB8BA",
+    fontSize: 12,
+    color: "#C5BFB0",
     marginBottom: 18,
   },
   inputGroup: {
@@ -412,16 +460,16 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#9FB8BA",
+    color: "#E0D5B7",
     marginBottom: 6,
   },
   requiredStar: {
-    color: "#F5811E",
+    color: "#D4AF37",
   },
   textInput: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 11,
@@ -462,44 +510,46 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#1E4C50",
-    backgroundColor: "#153F42",
+    borderColor: "#D4AF3788",
+    backgroundColor: "#161616",
     justifyContent: "center",
     alignItems: "center",
   },
   checkboxActive: {
-    backgroundColor: "#F5811E",
-    borderColor: "#F5811E",
+    backgroundColor: "#D4AF37",
+    borderColor: "#D4AF37",
   },
   checkmark: {
-    color: "#FFFFFF",
+    color: "#000000",
     fontSize: 12,
     fontWeight: "bold",
   },
   termsText: {
     fontSize: 12,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   termsLink: {
-    color: "#F5811E",
+    color: "#D4AF37",
     textDecorationLine: "underline",
+    fontWeight: "600",
   },
   primaryButton: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     borderRadius: 28,
     paddingVertical: 14,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#F5811E",
+    shadowColor: "#D4AF37",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
     elevation: 4,
   },
   primaryButtonText: {
-    color: "#FFFFFF",
+    color: "#000000",
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "800",
+    letterSpacing: 0.5,
   },
   footerLinkWrapper: {
     marginTop: 20,
@@ -507,10 +557,10 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 13,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   footerHighlight: {
-    color: "#F5811E",
+    color: "#D4AF37",
     fontWeight: "700",
     textDecorationLine: "underline",
   },

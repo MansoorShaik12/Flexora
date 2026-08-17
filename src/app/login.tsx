@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
+  Image,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { findUserByEmail } from "@/constants/usersStore";
@@ -100,33 +101,43 @@ export default function Login() {
         <View style={styles.mobileContainer}>
           {/* Logo & Tagline Header */}
           <View style={styles.logoSection}>
+            <View style={styles.logoImageContainer}>
+              <Image
+                source={require("@/assets/images/logo.png")}
+                style={styles.logoImage}
+                resizeMode="contain"
+              />
+            </View>
             <View style={styles.logoWrapper}>
-              <View style={styles.logoBadge}>
-                <Text style={styles.logoBadgeText}>F</Text>
-              </View>
               <Text style={styles.brandTitle}>
-                FLEXORA<Text style={styles.brandAccent}>.</Text>
+                FLEXORA <Text style={styles.brandAccent}>BLACK</Text>
+                <Text style={styles.brandDot}>.</Text>
               </Text>
             </View>
 
-            {/* Logo Image Placeholder box */}
-            <View style={styles.logoImagePlaceholder}>
-              <Text style={styles.placeholderLabel}>LOGO IMAGE</Text>
+            {/* Founder & Head Coach Styled Subtitle */}
+            <View style={styles.founderSection}>
+              <View style={styles.founderLine} />
+              <View style={styles.founderCard}>
+                <Text style={styles.founderRole}>FOUNDER & HEAD COACH</Text>
+                <Text style={styles.founderName}>Mohammed Sufiyan Zabi</Text>
+              </View>
+              <View style={styles.founderLine} />
             </View>
 
             <Text style={styles.taglineText}>
-              Transform Your Body, Master Your Mind
+              Elite Transformation & Mindset Architecture
             </Text>
           </View>
 
           {/* Main Card Container */}
           <View style={styles.cardContainer}>
             {/* Card Heading */}
-            <Text style={styles.cardHeading}>SIGN IN TO YOUR FLEXORA PORTAL.</Text>
+            <Text style={styles.cardHeading}>SIGN IN TO YOUR FLEXORA PORTAL</Text>
 
             {/* Subheading with Key Icon */}
             <View style={styles.subheadingRow}>
-              <FlexoraIcon name="key" size={14} color="#F5811E" />
+              <FlexoraIcon name="key" size={14} color="#D4AF37" />
               <Text style={styles.cardSubheading}>Welcome back, Client.</Text>
             </View>
 
@@ -153,7 +164,7 @@ export default function Login() {
               <Text style={styles.inputLabel}>Flexora Client ID / Email</Text>
               <TextInput
                 placeholder="Enter client ID or email"
-                placeholderTextColor="#6E8A8C"
+                placeholderTextColor="#7E7767"
                 value={email}
                 onChangeText={(text) => {
                   setEmail(text);
@@ -176,7 +187,7 @@ export default function Login() {
               <View style={styles.passwordWrapper}>
                 <TextInput
                   placeholder="Enter password"
-                  placeholderTextColor="#6E8A8C"
+                  placeholderTextColor="#7E7767"
                   value={password}
                   onChangeText={(text) => {
                     setPassword(text);
@@ -196,7 +207,7 @@ export default function Login() {
                   <FlexoraIcon
                     name={showPassword ? "eye-off" : "eye"}
                     size={16}
-                    color="#9FB8BA"
+                    color="#D4AF37"
                   />
                 </TouchableOpacity>
               </View>
@@ -259,7 +270,7 @@ export default function Login() {
 const styles = StyleSheet.create({
   screenBackground: {
     flex: 1,
-    backgroundColor: "#0B2A2E",
+    backgroundColor: "#000000",
   },
   scrollContent: {
     flexGrow: 1,
@@ -275,74 +286,109 @@ const styles = StyleSheet.create({
   },
   logoSection: {
     alignItems: "center",
-    marginBottom: 24,
+    marginBottom: 20,
   },
   logoWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    marginBottom: 10,
-  },
-  logoBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: "#F5811E",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  logoBadgeText: {
-    color: "#FFFFFF",
-    fontSize: 20,
-    fontWeight: "900",
-  },
-  brandTitle: {
-    fontSize: 26,
-    fontWeight: "800",
-    color: "#FFFFFF",
-    letterSpacing: 2,
-  },
-  brandAccent: {
-    color: "#F5811E",
-  },
-  logoImagePlaceholder: {
-    width: 140,
-    height: 40,
-    backgroundColor: "#3a3a3a",
-    borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#1E4C50",
+    gap: 10,
     marginBottom: 8,
   },
-  placeholderLabel: {
-    color: "#9FB8BA",
-    fontSize: 10,
+  logoImageContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: "#0D0D0D",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 2,
+    borderColor: "#D4AF37",
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 6,
+    marginBottom: 10,
+    overflow: "hidden",
+  },
+  logoImage: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+  },
+  brandTitle: {
+    fontSize: 24,
+    fontWeight: "900",
+    color: "#FFFFFF",
+    letterSpacing: 3,
+  },
+  brandAccent: {
+    color: "#D4AF37",
+  },
+  brandDot: {
+    color: "#FFD700",
+  },
+  founderSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 10,
+    width: "100%",
+    justifyContent: "center",
+    gap: 8,
+  },
+  founderLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: "#332A15",
+  },
+  founderCard: {
+    backgroundColor: "#12100A",
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "#D4AF3755",
+    alignItems: "center",
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+  },
+  founderRole: {
+    color: "#D4AF37",
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 1.5,
+    textTransform: "uppercase",
+  },
+  founderName: {
+    color: "#FFFFFF",
+    fontSize: 12,
     fontWeight: "700",
-    letterSpacing: 1,
+    letterSpacing: 0.5,
+    marginTop: 1,
   },
   taglineText: {
-    fontSize: 12,
-    color: "#9FB8BA",
+    fontSize: 11,
+    color: "#C5BFB0",
     textAlign: "center",
-    letterSpacing: 0.3,
+    letterSpacing: 0.5,
   },
   cardContainer: {
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     borderRadius: 16,
     padding: 24,
     borderWidth: 1,
-    borderColor: "#1E4C50",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
+    borderColor: "#2E2718",
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.6,
+    shadowRadius: 16,
     elevation: 8,
   },
   cardHeading: {
-    fontSize: 15,
-    fontWeight: "700",
+    fontSize: 14,
+    fontWeight: "800",
     color: "#FFFFFF",
     letterSpacing: 0.5,
     textTransform: "uppercase",
@@ -355,32 +401,34 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   cardSubheading: {
-    fontSize: 13,
-    color: "#9FB8BA",
+    fontSize: 12,
+    color: "#C5BFB0",
   },
   demoBox: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#15130A",
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
     borderLeftWidth: 3,
-    borderLeftColor: "#F5811E",
+    borderLeftColor: "#D4AF37",
+    borderWidth: 1,
+    borderColor: "#332A15",
   },
   demoBoxTitle: {
     fontSize: 11,
-    fontWeight: "700",
-    color: "#F5811E",
+    fontWeight: "800",
+    color: "#D4AF37",
     letterSpacing: 0.5,
     marginBottom: 4,
   },
   demoBoxText: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     marginTop: 2,
   },
   demoBold: {
     color: "#FFFFFF",
-    fontWeight: "600",
+    fontWeight: "700",
   },
   errorAlert: {
     backgroundColor: "rgba(239, 68, 68, 0.15)",
@@ -401,13 +449,13 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#9FB8BA",
+    color: "#E0D5B7",
     marginBottom: 6,
   },
   textInput: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -451,46 +499,47 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#1E4C50",
-    backgroundColor: "#153F42",
+    borderColor: "#D4AF3788",
+    backgroundColor: "#161616",
     justifyContent: "center",
     alignItems: "center",
   },
   checkboxActive: {
-    backgroundColor: "#F5811E",
-    borderColor: "#F5811E",
+    backgroundColor: "#D4AF37",
+    borderColor: "#D4AF37",
   },
   checkmark: {
-    color: "#FFFFFF",
+    color: "#000000",
     fontSize: 12,
     fontWeight: "bold",
   },
   checkboxLabel: {
     fontSize: 12,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   forgotText: {
     fontSize: 12,
-    color: "#F5811E",
+    color: "#D4AF37",
     textDecorationLine: "underline",
-    fontWeight: "500",
+    fontWeight: "600",
   },
   primaryButton: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     borderRadius: 28,
     paddingVertical: 14,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#F5811E",
+    shadowColor: "#D4AF37",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
     elevation: 4,
   },
   primaryButtonText: {
-    color: "#FFFFFF",
+    color: "#000000",
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "800",
+    letterSpacing: 0.5,
   },
   footerRow: {
     flexDirection: "row",
@@ -501,15 +550,15 @@ const styles = StyleSheet.create({
   },
   footerLink: {
     fontSize: 12,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   footerHighlight: {
-    color: "#F5811E",
-    fontWeight: "600",
+    color: "#D4AF37",
+    fontWeight: "700",
     textDecorationLine: "underline",
   },
   footerBullet: {
-    color: "#6E8A8C",
+    color: "#4A4230",
     fontSize: 12,
   },
 });

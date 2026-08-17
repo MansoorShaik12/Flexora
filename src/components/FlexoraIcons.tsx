@@ -10,12 +10,12 @@ interface IconProps {
 export const FlexoraIcon: React.FC<IconProps> = ({
   name,
   size = 20,
-  color = "#9FB8BA",
+  color = "#D4AF37",
 }) => {
   switch (name) {
     case "flame":
       return (
-        <Text style={{ fontSize: size, color: color || "#F5811E" }}>🔥</Text>
+        <Text style={{ fontSize: size, color: color || "#D4AF37" }}>🔥</Text>
       );
     case "bell":
       return (
@@ -27,7 +27,7 @@ export const FlexoraIcon: React.FC<IconProps> = ({
       );
     case "key":
       return (
-        <Text style={{ fontSize: size, color: color || "#F5811E" }}>🔑</Text>
+        <Text style={{ fontSize: size, color: color || "#D4AF37" }}>🔑</Text>
       );
     case "eye":
       return (
@@ -39,7 +39,7 @@ export const FlexoraIcon: React.FC<IconProps> = ({
       );
     case "water-drop":
       return (
-        <Text style={{ fontSize: size, color: "#3A7BD5" }}>💧</Text>
+        <Text style={{ fontSize: size, color: "#D4AF37" }}>💧</Text>
       );
     case "camera":
       return (
@@ -51,7 +51,7 @@ export const FlexoraIcon: React.FC<IconProps> = ({
       );
     case "send":
       return (
-        <Text style={{ fontSize: size, color: "#FFFFFF" }}>➔</Text>
+        <Text style={{ fontSize: size, color: "#000000" }}>➔</Text>
       );
     case "dashboard":
       return (
@@ -80,15 +80,24 @@ export const FlexoraIcon: React.FC<IconProps> = ({
       );
     case "check":
       return (
-        <Text style={{ fontSize: size, color: "#3DDC97" }}>✓</Text>
+        <Text style={{ fontSize: size, color: "#D4AF37" }}>✓</Text>
       );
     case "arrow-up":
       return (
-        <Text style={{ fontSize: size, fontStyle: "italic", color: "#3DDC97" }}>▲</Text>
+        <Text style={{ fontSize: size, fontStyle: "italic", color: "#D4AF37" }}>▲</Text>
       );
     case "arrow-down":
       return (
-        <Text style={{ fontSize: size, fontStyle: "italic", color: "#F5811E" }}>▼</Text>
+        <Text style={{ fontSize: size, fontStyle: "italic", color: "#C5A059" }}>▼</Text>
+      );
+    case "credit-card":
+    case "card":
+      return (
+        <Text style={{ fontSize: size, color }}>💳</Text>
+      );
+    case "receipt":
+      return (
+        <Text style={{ fontSize: size, color }}>📄</Text>
       );
     case "plus":
       return (

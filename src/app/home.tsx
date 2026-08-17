@@ -9,7 +9,8 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
+  Image,
 } from "react-native";
 
 type TabType = "dashboard" | "calendar" | "progress" | "notifications" | "settings";
@@ -39,22 +40,22 @@ export default function Home() {
   const [digestionRating, setDigestionRating] = useState("Excellent");
   const [checkInSubmitted, setCheckInSubmitted] = useState(false);
 
-  // Interactive state for chat
+  // Interactive state for chat with Founder & Head Coach Mohammed Sufiyan Zabi
   const [chatMessages, setChatMessages] = useState([
     {
       id: "1",
-      sender: "Coach Sarah",
-      text: "Hey Alex! Great job hitting your protein target yesterday. Make sure to stay hydrated today!",
+      sender: "Mohammed Sufiyan Zabi",
+      text: "Hey Alex! Great job hitting your target yesterday. Make sure to stay hydrated and prioritize your recovery session today.",
       time: "6:35 PM",
       isVoice: false,
     },
     {
       id: "2",
-      sender: "Coach Sarah",
+      sender: "Mohammed Sufiyan Zabi",
       text: "Voice message",
       time: "6:36 PM",
       isVoice: true,
-      duration: "0:42",
+      duration: "0:48",
     },
   ]);
   const [messageInput, setMessageInput] = useState("");
@@ -89,7 +90,7 @@ export default function Home() {
   const normalUsersCount = usersList.filter((u) => u.role === "user").length;
 
   // -------------------------------------------------------------
-  // ADMIN PORTAL VIEW (Preserving Admin Logic & Styled with Flexora Theme)
+  // ADMIN PORTAL VIEW (Preserving Admin Logic & Styled with Flexora Black & Gold)
   // -------------------------------------------------------------
   if (role === "admin") {
     return (
@@ -102,12 +103,18 @@ export default function Home() {
             {/* Header Banner */}
             <View style={styles.adminHeader}>
               <View>
+                <View style={styles.brandBadgeSmall}>
+                  <Text style={styles.brandBadgeSmallText}>FLEXORA BLACK</Text>
+                </View>
                 <View style={styles.adminTitleRow}>
-                  <FlexoraIcon name="shield" size={20} color="#F5811E" />
+                  <FlexoraIcon name="shield" size={20} color="#D4AF37" />
                   <Text style={styles.adminTitle}>Admin Portal</Text>
                 </View>
                 <Text style={styles.adminSubtitle}>
                   Logged in as <Text style={styles.highlightText}>{userName}</Text> ({userEmail})
+                </Text>
+                <Text style={styles.founderMiniText}>
+                  Founder & Head Coach: <Text style={{ color: "#D4AF37", fontWeight: "700" }}>Mohammed Sufiyan Zabi</Text>
                 </Text>
               </View>
 
@@ -121,23 +128,23 @@ export default function Home() {
 
             {/* Stats Row */}
             <View style={styles.statsRow}>
-              <View style={[styles.statCard, { borderLeftColor: "#F5811E" }]}>
+              <View style={[styles.statCard, { borderLeftColor: "#D4AF37" }]}>
                 <Text style={styles.statLabel}>TOTAL USERS</Text>
-                <Text style={[styles.statValue, { color: "#F5811E" }]}>
+                <Text style={[styles.statValue, { color: "#D4AF37" }]}>
                   {usersList.length}
                 </Text>
               </View>
 
-              <View style={[styles.statCard, { borderLeftColor: "#2FB6C4" }]}>
+              <View style={[styles.statCard, { borderLeftColor: "#FFD700" }]}>
                 <Text style={styles.statLabel}>CLIENT USERS</Text>
-                <Text style={[styles.statValue, { color: "#2FB6C4" }]}>
+                <Text style={[styles.statValue, { color: "#FFD700" }]}>
                   {normalUsersCount}
                 </Text>
               </View>
 
-              <View style={[styles.statCard, { borderLeftColor: "#3DDC97" }]}>
+              <View style={[styles.statCard, { borderLeftColor: "#C5A059" }]}>
                 <Text style={styles.statLabel}>ADMINS</Text>
-                <Text style={[styles.statValue, { color: "#3DDC97" }]}>
+                <Text style={[styles.statValue, { color: "#C5A059" }]}>
                   {usersList.length - normalUsersCount}
                 </Text>
               </View>
@@ -154,7 +161,7 @@ export default function Home() {
               <View style={styles.searchWrapper}>
                 <TextInput
                   placeholder="Search user by name, email or role..."
-                  placeholderTextColor="#6E8A8C"
+                  placeholderTextColor="#7E7767"
                   value={searchQuery}
                   onChangeText={setSearchQuery}
                   style={styles.searchInput}
@@ -175,10 +182,10 @@ export default function Home() {
                       <View
                         style={[
                           styles.userAvatarSmall,
-                          { backgroundColor: item.role === "admin" ? "#F5811E" : "#153F42" },
+                          { backgroundColor: item.role === "admin" ? "#D4AF37" : "#1A1A1A" },
                         ]}
                       >
-                        <Text style={styles.userAvatarText}>
+                        <Text style={[styles.userAvatarText, item.role === "admin" && { color: "#000000" }]}>
                           {item.name.charAt(0).toUpperCase()}
                         </Text>
                       </View>
@@ -194,14 +201,16 @@ export default function Home() {
                         styles.roleBadge,
                         {
                           backgroundColor:
-                            item.role === "admin" ? "rgba(245, 129, 30, 0.2)" : "rgba(47, 182, 196, 0.2)",
+                            item.role === "admin" ? "rgba(212, 175, 55, 0.2)" : "rgba(255, 255, 255, 0.08)",
+                          borderColor: item.role === "admin" ? "#D4AF37" : "#332A15",
+                          borderWidth: 1,
                         },
                       ]}
                     >
                       <Text
                         style={[
                           styles.roleBadgeText,
-                          { color: item.role === "admin" ? "#F5811E" : "#2FB6C4" },
+                          { color: item.role === "admin" ? "#D4AF37" : "#C5BFB0" },
                         ]}
                       >
                         {item.role.toUpperCase()}
@@ -220,7 +229,7 @@ export default function Home() {
                           Orders: <Text style={styles.userMetaVal}>{item.ordersCount}</Text>
                         </Text>
                         <Text style={styles.userMetaText}>
-                          Spent: <Text style={{ color: "#3DDC97", fontWeight: "600" }}>{item.totalSpent}</Text>
+                          Spent: <Text style={{ color: "#D4AF37", fontWeight: "700" }}>{item.totalSpent}</Text>
                         </Text>
                         <TouchableOpacity
                           onPress={() => handleDeleteUser(item.id)}
@@ -241,7 +250,7 @@ export default function Home() {
   }
 
   // -------------------------------------------------------------
-  // CLIENT PORTAL (PAGE 2: Daily Dashboard & PAGE 3: Nutrition & Progress)
+  // CLIENT PORTAL (Black & Gold Theme + Founder Branding + Notifications & Payment Details)
   // -------------------------------------------------------------
   return (
     <View style={styles.screenBackground}>
@@ -250,8 +259,28 @@ export default function Home() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.mobileContainer}>
+          {/* Top Brand & Founder Subtitle Banner (Visible on all tabs) */}
+          <View style={styles.topBrandHeader}>
+            <View style={styles.topBrandRow}>
+              <View style={styles.topLogoContainer}>
+                <Image
+                  source={require("@/assets/images/logo.png")}
+                  style={styles.topLogoImage}
+                  resizeMode="contain"
+                />
+              </View>
+              <Text style={styles.brandTitleText}>
+                FLEXORA <Text style={styles.brandAccentGold}>BLACK</Text>
+              </Text>
+            </View>
+            <View style={styles.founderHeaderBadge}>
+              <Text style={styles.founderHeaderRole}>FOUNDER & HEAD COACH: </Text>
+              <Text style={styles.founderHeaderName}>Mohammed Sufiyan Zabi</Text>
+            </View>
+          </View>
+
           {/* ========================================================= */}
-          {/* TAB 1: DAILY DASHBOARD & WORKOUT HUB (PAGE 2)             */}
+          {/* TAB 1: DAILY DASHBOARD & WORKOUT HUB                      */}
           {/* ========================================================= */}
           {activeTab === "dashboard" && (
             <>
@@ -259,17 +288,23 @@ export default function Home() {
               <View style={styles.topBar}>
                 <View>
                   <Text style={styles.greetingTitle}>Welcome back, {userName.split(" ")[0]}.</Text>
-                  <Text style={styles.memberTag}>Flexora Pro Member.</Text>
+                  <Text style={styles.memberTag}>Flexora Black VIP Member</Text>
                 </View>
 
                 <View style={styles.topBarIcons}>
-                  <TouchableOpacity style={styles.iconButton}>
-                    <FlexoraIcon name="bell" size={18} color="#9FB8BA" />
+                  <TouchableOpacity
+                    onPress={() => setActiveTab("notifications")}
+                    style={styles.iconButton}
+                  >
+                    <FlexoraIcon name="bell" size={18} color="#D4AF37" />
                     <View style={styles.notificationDot} />
                   </TouchableOpacity>
 
-                  <TouchableOpacity style={styles.iconButton}>
-                    <FlexoraIcon name="gear" size={18} color="#9FB8BA" />
+                  <TouchableOpacity
+                    onPress={() => setActiveTab("settings")}
+                    style={styles.iconButton}
+                  >
+                    <FlexoraIcon name="gear" size={18} color="#D4AF37" />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -277,9 +312,9 @@ export default function Home() {
               {/* Daily Streak Chip Row */}
               <View style={styles.streakRow}>
                 <View style={styles.streakChip}>
-                  <FlexoraIcon name="flame" size={16} color="#F5811E" />
+                  <FlexoraIcon name="flame" size={16} color="#D4AF37" />
                   <Text style={styles.streakNumber}>34</Text>
-                  <Text style={styles.streakLabel}>Daily Streak</Text>
+                  <Text style={styles.streakLabel}>Day Streak</Text>
                 </View>
               </View>
 
@@ -297,9 +332,9 @@ export default function Home() {
                     </TouchableOpacity>
                   </View>
 
-                  {/* Gray Placeholder Box for Workout Photo */}
+                  {/* Workout Placeholder Box */}
                   <View style={styles.workoutImagePlaceholder}>
-                    <FlexoraIcon name="dumbbell" size={24} color="#9FB8BA" />
+                    <FlexoraIcon name="dumbbell" size={24} color="#D4AF37" />
                     <Text style={styles.placeholderLabel}>WORKOUT PHOTO</Text>
                   </View>
                 </View>
@@ -324,28 +359,28 @@ export default function Home() {
                       label="Calories"
                       value="1,850"
                       target="2,400"
-                      color="#F5811E"
+                      color="#D4AF37"
                       percentage={77}
                     />
                     <ProgressRing
                       label="Protein"
                       value="140g"
                       target="180g"
-                      color="#2FB6C4"
+                      color="#FFD700"
                       percentage={78}
                     />
                     <ProgressRing
                       label="Carbs"
                       value="210g"
                       target="250g"
-                      color="#3A7BD5"
+                      color="#C5A059"
                       percentage={84}
                     />
                     <ProgressRing
                       label="Fats"
                       value="55g"
                       target="70g"
-                      color="#E85D9C"
+                      color="#E5D392"
                       percentage={78}
                     />
                   </View>
@@ -356,7 +391,7 @@ export default function Home() {
                       onPress={() => setWaterGlasses((prev) => (prev < 8 ? prev + 1 : 1))}
                       style={styles.waterBtn}
                     >
-                      <FlexoraIcon name="water-drop" size={16} />
+                      <FlexoraIcon name="water-drop" size={16} color="#D4AF37" />
                       <Text style={styles.waterText}>{waterGlasses}/8 glasses</Text>
                     </TouchableOpacity>
                   </View>
@@ -366,9 +401,9 @@ export default function Home() {
                 <View style={[styles.cardContainer, styles.gridColumn]}>
                   <Text style={styles.cardSectionLabel}>EXERCISE FORM REFERENCES</Text>
 
-                  {/* Gray Placeholder Box for Video/GIF */}
+                  {/* Placeholder Box for Video/GIF */}
                   <View style={styles.gifPlaceholderBox}>
-                    <FlexoraIcon name="play" size={24} color="#9FB8BA" />
+                    <FlexoraIcon name="play" size={24} color="#D4AF37" />
                     <Text style={styles.placeholderLabel}>GIF / DEMO VIDEO</Text>
                   </View>
 
@@ -399,7 +434,7 @@ export default function Home() {
                             styles.barFill,
                             {
                               height: `${item.height}%`,
-                              backgroundColor: item.active ? "#F5811E" : "#153F42",
+                              backgroundColor: item.active ? "#D4AF37" : "#1A1A1A",
                             },
                           ]}
                         />
@@ -407,7 +442,7 @@ export default function Home() {
                       <Text
                         style={[
                           styles.dayInitialText,
-                          item.active && { color: "#FFFFFF", fontWeight: "700" },
+                          item.active && { color: "#D4AF37", fontWeight: "700" },
                         ]}
                       >
                         {item.day}
@@ -419,10 +454,14 @@ export default function Home() {
 
               {/* Card — Coach Announcements */}
               <View style={styles.cardContainer}>
-                <Text style={styles.cardSectionLabel}>COACH ANNOUNCEMENTS</Text>
+                <Text style={styles.cardSectionLabel}>HEAD COACH ANNOUNCEMENTS</Text>
                 <View style={styles.announcementContent}>
+                  <View style={styles.announcementHeader}>
+                    <Text style={styles.announcementAuthor}>Mohammed Sufiyan Zabi</Text>
+                    <Text style={styles.announcementBadge}>Founder & Head Coach</Text>
+                  </View>
                   <Text style={styles.announcementText}>
-                    Coach announcement: Please make sure to submit your weekly check-in form and body measurements before Friday at 6:00 PM EST. Keep pushing!
+                    "Consistency over intensity. Make sure your check-in numbers and weekly logs are submitted before Friday 6:00 PM. Let's conquer the week."
                   </Text>
                 </View>
               </View>
@@ -430,7 +469,37 @@ export default function Home() {
           )}
 
           {/* ========================================================= */}
-          {/* TAB 3: NUTRITION & PROGRESS HUB (PAGE 3)                  */}
+          {/* TAB 2: CALENDAR HUB                                       */}
+          {/* ========================================================= */}
+          {activeTab === "calendar" && (
+            <View style={styles.cardContainer}>
+              <Text style={styles.cardSectionLabel}>WORKOUT SCHEDULE & HISTORY</Text>
+              <Text style={styles.cardTitle}>My Fitness Calendar</Text>
+
+              <View style={styles.calendarSimBox}>
+                <Text style={styles.calendarMonthTitle}>AUGUST 2026</Text>
+                <View style={styles.calendarGridSim}>
+                  {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
+                    <View
+                      key={day}
+                      style={[
+                        styles.calDayBox,
+                        (day === 3 || day === 5 || day === 7 || day === 10 || day === 12 || day === 14) && styles.calDayCompleted,
+                        day === 17 && styles.calDayToday,
+                      ]}
+                    >
+                      <Text style={[styles.calDayText, (day === 3 || day === 5 || day === 7 || day === 10 || day === 12 || day === 14) && { color: "#000000", fontWeight: "800" }]}>
+                        {day}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            </View>
+          )}
+
+          {/* ========================================================= */}
+          {/* TAB 3: NUTRITION & PROGRESS HUB                           */}
           {/* ========================================================= */}
           {activeTab === "progress" && (
             <>
@@ -489,18 +558,17 @@ export default function Home() {
                 ))}
               </View>
 
-              {/* CARD 2 — Progress Analytics & Coach Messaging */}
+              {/* CARD 2 — Progress Analytics */}
               <View style={styles.cardContainer}>
                 <Text style={styles.cardSectionLabel}>PROGRESS ANALYTICS</Text>
 
                 {/* Sub-section: Weight Graph */}
                 <Text style={styles.subSectionTitle}>Weight Graph</Text>
 
-                {/* Gray Placeholder Box / Graph visualization */}
+                {/* Graph Visualization */}
                 <View style={styles.chartPlaceholderBox}>
-                  {/* Simple SVG/View Line Simulation */}
                   <View style={styles.graphLinesContainer}>
-                    <View style={[styles.graphLine, { bottom: "40%", height: 2, backgroundColor: "#3DDC97" }]} />
+                    <View style={[styles.graphLine, { bottom: "40%", height: 2, backgroundColor: "#D4AF37" }]} />
                     <View style={[styles.graphPoint, { left: "10%", bottom: "25%" }]} />
                     <View style={[styles.graphPoint, { left: "30%", bottom: "35%" }]} />
                     <View style={[styles.graphPoint, { left: "50%", bottom: "50%" }]} />
@@ -592,20 +660,18 @@ export default function Home() {
                 </TouchableOpacity>
               </View>
 
-
-
-              {/* CARD 5 — Coach Messaging Chat Widget */}
+              {/* CARD 4 — Coach Messaging Chat Widget (Mohammed Sufiyan Zabi) */}
               <View style={styles.cardContainer}>
-                <Text style={styles.cardSectionLabel}>COACH MESSAGING</Text>
+                <Text style={styles.cardSectionLabel}>COACH DIRECT MESSAGING</Text>
 
                 {/* Coach Header */}
                 <View style={styles.chatHeader}>
                   <View style={styles.coachAvatar}>
-                    <Text style={styles.coachAvatarText}>CS</Text>
+                    <Text style={styles.coachAvatarText}>MZ</Text>
                   </View>
                   <View style={styles.coachInfo}>
-                    <Text style={styles.coachName}>Coach Sarah</Text>
-                    <Text style={styles.coachStatus}>Online • Flexora Head Coach</Text>
+                    <Text style={styles.coachName}>Mohammed Sufiyan Zabi</Text>
+                    <Text style={styles.coachStatus}>Online • Founder & Head Coach</Text>
                   </View>
                   <Text style={styles.chatTimestamp}>6:35 PM</Text>
                 </View>
@@ -625,7 +691,7 @@ export default function Home() {
                       {msg.isVoice ? (
                         <View style={styles.voiceMessageRow}>
                           <View style={styles.playIconCircle}>
-                            <FlexoraIcon name="play" size={12} color="#FFFFFF" />
+                            <FlexoraIcon name="play" size={12} color="#000000" />
                           </View>
                           <View style={styles.waveformPlaceholder}>
                             <View style={[styles.waveBar, { height: 12 }]} />
@@ -638,9 +704,23 @@ export default function Home() {
                           <Text style={styles.voiceDuration}>{msg.duration}</Text>
                         </View>
                       ) : (
-                        <Text style={styles.chatText}>{msg.text}</Text>
+                        <Text
+                          style={[
+                            styles.chatText,
+                            msg.sender === userName && { color: "#000000", fontWeight: "500" },
+                          ]}
+                        >
+                          {msg.text}
+                        </Text>
                       )}
-                      <Text style={styles.msgTime}>{msg.time}</Text>
+                      <Text
+                        style={[
+                          styles.msgTime,
+                          msg.sender === userName && { color: "rgba(0, 0, 0, 0.6)" },
+                        ]}
+                      >
+                        {msg.time}
+                      </Text>
                     </View>
                   ))}
                 </View>
@@ -648,8 +728,8 @@ export default function Home() {
                 {/* Message Input Row */}
                 <View style={styles.chatInputRow}>
                   <TextInput
-                    placeholder="Type a message..."
-                    placeholderTextColor="#6E8A8C"
+                    placeholder="Message Coach Mohammed..."
+                    placeholderTextColor="#7E7767"
                     value={messageInput}
                     onChangeText={setMessageInput}
                     onSubmitEditing={handleSendMessage}
@@ -659,7 +739,7 @@ export default function Home() {
                     onPress={handleSendMessage}
                     style={styles.sendButtonCircle}
                   >
-                    <FlexoraIcon name="send" size={14} color="#FFFFFF" />
+                    <FlexoraIcon name="send" size={14} color="#000000" />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -667,56 +747,137 @@ export default function Home() {
           )}
 
           {/* ========================================================= */}
-          {/* TAB 2: CALENDAR HUB                                       */}
-          {/* ========================================================= */}
-          {activeTab === "calendar" && (
-            <View style={styles.cardContainer}>
-              <Text style={styles.cardSectionLabel}>WORKOUT SCHEDULE & HISTORY</Text>
-              <Text style={styles.cardTitle}>My Fitness Calendar</Text>
-
-              <View style={styles.calendarSimBox}>
-                <Text style={styles.calendarMonthTitle}>AUGUST 2026</Text>
-                <View style={styles.calendarGridSim}>
-                  {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
-                    <View
-                      key={day}
-                      style={[
-                        styles.calDayBox,
-                        (day === 3 || day === 5 || day === 7 || day === 10) && styles.calDayCompleted,
-                        day === 10 && styles.calDayToday,
-                      ]}
-                    >
-                      <Text style={styles.calDayText}>{day}</Text>
-                    </View>
-                  ))}
-                </View>
-              </View>
-            </View>
-          )}
-
-          {/* ========================================================= */}
-          {/* TAB 4: NOTIFICATIONS HUB                                  */}
+          {/* TAB 4: NOTIFICATIONS HUB (WITH PAYMENT DATE & DUE DATE)   */}
           {/* ========================================================= */}
           {activeTab === "notifications" && (
-            <View style={styles.cardContainer}>
-              <Text style={styles.cardSectionLabel}>NOTIFICATIONS & ANNOUNCEMENTS</Text>
-              <Text style={styles.cardTitle}>Inbox</Text>
-
-              {[
-                { title: "Workout Reminder", desc: "Push Day A scheduled for today at 5:00 PM.", time: "2h ago" },
-                { title: "Weekly Check-In Due", desc: "Don't forget to upload your progress photos by Friday.", time: "1d ago" },
-                { title: "Coach Feedback", desc: "Coach Sarah reviewed your form video.", time: "2d ago" },
-              ].map((n, i) => (
-                <View key={i} style={styles.notificationItem}>
-                  <FlexoraIcon name="bell" size={16} color="#F5811E" />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.notifTitle}>{n.title}</Text>
-                    <Text style={styles.notifDesc}>{n.desc}</Text>
+            <>
+              {/* SECTION: PAYMENT & BILLING SUMMARY CARD */}
+              <View style={styles.paymentCard}>
+                <View style={styles.paymentCardHeader}>
+                  <View style={styles.paymentIconBadge}>
+                    <FlexoraIcon name="credit-card" size={20} color="#D4AF37" />
                   </View>
-                  <Text style={styles.notifTime}>{n.time}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.paymentCardTitle}>MEMBERSHIP & BILLING</Text>
+                    <Text style={styles.paymentCardPlan}>Flexora Black VIP Elite Plan</Text>
+                  </View>
+                  <View style={styles.activeStatusBadge}>
+                    <Text style={styles.activeStatusText}>ACTIVE</Text>
+                  </View>
                 </View>
-              ))}
-            </View>
+
+                {/* Payment Date & Due Date Highlight Grid */}
+                <View style={styles.paymentDatesGrid}>
+                  {/* Last Payment Date */}
+                  <View style={styles.paymentDateBox}>
+                    <Text style={styles.paymentDateLabel}>LAST PAYMENT DATE</Text>
+                    <Text style={styles.paymentDateValue}>August 15, 2026</Text>
+                    <View style={styles.paymentStatusRow}>
+                      <Text style={styles.paymentCheckIcon}>✓</Text>
+                      <Text style={styles.paymentStatusPaid}>Paid • $199.00</Text>
+                    </View>
+                  </View>
+
+                  {/* Payment Due Date */}
+                  <View style={[styles.paymentDateBox, styles.paymentDueBox]}>
+                    <Text style={styles.paymentDueLabel}>NEXT PAYMENT DUE DATE</Text>
+                    <Text style={styles.paymentDueValue}>September 15, 2026</Text>
+                    <View style={styles.paymentDueBadge}>
+                      <Text style={styles.paymentDueDays}>Due in 28 days • Auto-renewal</Text>
+                    </View>
+                  </View>
+                </View>
+
+                {/* Payment Actions Row */}
+                <View style={styles.paymentActionsRow}>
+                  <TouchableOpacity style={styles.receiptButton}>
+                    <FlexoraIcon name="receipt" size={14} color="#D4AF37" />
+                    <Text style={styles.receiptButtonText}>Receipt #FLX-99482</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity style={styles.managePaymentButton}>
+                    <Text style={styles.managePaymentText}>Manage Billing</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* NOTIFICATIONS INBOX */}
+              <View style={styles.cardContainer}>
+                <Text style={styles.cardSectionLabel}>NOTIFICATIONS & ALERTS</Text>
+                <Text style={styles.cardTitle}>Inbox ({userName})</Text>
+
+                {[
+                  {
+                    type: "payment-due",
+                    icon: "bell",
+                    title: "Payment Due Date Reminder",
+                    desc: "Your upcoming billing cycle for Flexora Black VIP ($199.00) is scheduled for September 15, 2026.",
+                    time: "Just now",
+                    isGold: true,
+                  },
+                  {
+                    type: "payment-success",
+                    icon: "check",
+                    title: "Payment Confirmed",
+                    desc: "Payment of $199.00 was successfully processed on August 15, 2026. Receipt #FLX-99482 is available.",
+                    time: "2d ago",
+                    isGold: true,
+                  },
+                  {
+                    type: "coach",
+                    icon: "user",
+                    title: "Coach Mohammed Sufiyan Zabi",
+                    desc: "Form check review complete: Great control on your incline press! Keep elbows tucked at 45 degrees.",
+                    time: "4h ago",
+                    isGold: false,
+                  },
+                  {
+                    type: "workout",
+                    icon: "dumbbell",
+                    title: "Workout Reminder",
+                    desc: "Push Day A scheduled for today. Warm-up starts with rotary cuff mobility.",
+                    time: "6h ago",
+                    isGold: false,
+                  },
+                  {
+                    type: "checkin",
+                    icon: "progress",
+                    title: "Weekly Check-In Due",
+                    desc: "Remember to submit weight and progress logs before Friday 6:00 PM EST.",
+                    time: "1d ago",
+                    isGold: false,
+                  },
+                ].map((n, i) => (
+                  <View
+                    key={i}
+                    style={[
+                      styles.notificationItem,
+                      n.isGold && styles.notificationItemGold,
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.notifIconCircle,
+                        n.isGold && styles.notifIconCircleGold,
+                      ]}
+                    >
+                      <FlexoraIcon
+                        name={n.icon}
+                        size={16}
+                        color={n.isGold ? "#000000" : "#D4AF37"}
+                      />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={[styles.notifTitle, n.isGold && { color: "#FFD700" }]}>
+                        {n.title}
+                      </Text>
+                      <Text style={styles.notifDesc}>{n.desc}</Text>
+                    </View>
+                    <Text style={styles.notifTime}>{n.time}</Text>
+                  </View>
+                ))}
+              </View>
+            </>
           )}
 
           {/* ========================================================= */}
@@ -724,7 +885,7 @@ export default function Home() {
           {/* ========================================================= */}
           {activeTab === "settings" && (
             <View style={styles.cardContainer}>
-              <Text style={styles.cardSectionLabel}>ACCOUNT SETTINGS</Text>
+              <Text style={styles.cardSectionLabel}>ACCOUNT & MEMBERSHIP</Text>
               <Text style={styles.cardTitle}>Client Profile</Text>
 
               <View style={styles.profileBox}>
@@ -733,13 +894,37 @@ export default function Home() {
                 </View>
                 <Text style={styles.profileName}>{userName}</Text>
                 <Text style={styles.profileEmail}>{userEmail}</Text>
+
+                <View style={styles.profileTierBadge}>
+                  <Text style={styles.profileTierText}>FLEXORA BLACK VIP</Text>
+                </View>
+              </View>
+
+              {/* Membership details */}
+              <View style={styles.profileDetailsBox}>
+                <View style={styles.profileDetailRow}>
+                  <Text style={styles.profileDetailLabel}>Assigned Head Coach</Text>
+                  <Text style={styles.profileDetailVal}>Mohammed Sufiyan Zabi</Text>
+                </View>
+                <View style={styles.divider} />
+                <View style={styles.profileDetailRow}>
+                  <Text style={styles.profileDetailLabel}>Payment Date</Text>
+                  <Text style={styles.profileDetailVal}>August 15, 2026</Text>
+                </View>
+                <View style={styles.divider} />
+                <View style={styles.profileDetailRow}>
+                  <Text style={styles.profileDetailLabel}>Next Due Date</Text>
+                  <Text style={[styles.profileDetailVal, { color: "#D4AF37", fontWeight: "700" }]}>
+                    September 15, 2026
+                  </Text>
+                </View>
               </View>
 
               <TouchableOpacity
                 onPress={() => router.replace("/login")}
                 style={styles.logoutButtonFull}
               >
-                <Text style={styles.logoutButtonText}>Log Out of Account</Text>
+                <Text style={styles.logoutButtonFullText}>Log Out of Account</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -747,7 +932,7 @@ export default function Home() {
       </ScrollView>
 
       {/* ========================================================= */}
-      {/* FIXED BOTTOM NAVIGATION BAR (5 ICONS)                      */}
+      {/* FIXED BOTTOM NAVIGATION BAR (5 ICONS - BLACK & GOLD)       */}
       {/* ========================================================= */}
       <View style={styles.bottomNavBar}>
         {[
@@ -768,7 +953,7 @@ export default function Home() {
               <FlexoraIcon
                 name={nav.icon}
                 size={18}
-                color={isActive ? "#F5811E" : "#9FB8BA"}
+                color={isActive ? "#D4AF37" : "#7E7767"}
               />
               <Text
                 style={[
@@ -790,7 +975,7 @@ export default function Home() {
 const styles = StyleSheet.create({
   screenBackground: {
     flex: 1,
-    backgroundColor: "#0B2A2E",
+    backgroundColor: "#000000",
   },
   scrollContent: {
     flexGrow: 1,
@@ -801,8 +986,8 @@ const styles = StyleSheet.create({
   scrollContentWithNav: {
     flexGrow: 1,
     alignItems: "center",
-    paddingTop: 20,
-    paddingBottom: 90, // Space for fixed bottom navbar
+    paddingTop: 16,
+    paddingBottom: 95, // Space for fixed bottom navbar
     paddingHorizontal: 16,
   },
   mobileContainer: {
@@ -811,16 +996,91 @@ const styles = StyleSheet.create({
     gap: 14,
   },
 
+  // Top Header with Brand & Founder Subtitle
+  topBrandHeader: {
+    backgroundColor: "#0D0D0D",
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: "#2E2718",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  topBrandRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  topLogoContainer: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: "#0D0D0D",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+    overflow: "hidden",
+  },
+  topLogoImage: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+  },
+  brandTitleText: {
+    fontSize: 15,
+    fontWeight: "900",
+    color: "#FFFFFF",
+    letterSpacing: 2,
+  },
+  brandAccentGold: {
+    color: "#D4AF37",
+  },
+  founderHeaderBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 4,
+    gap: 4,
+  },
+  founderHeaderRole: {
+    fontSize: 9,
+    fontWeight: "800",
+    color: "#D4AF37",
+    letterSpacing: 0.8,
+  },
+  founderHeaderName: {
+    fontSize: 10,
+    fontWeight: "700",
+    color: "#FFFFFF",
+  },
+
   // Admin styles
   adminHeader: {
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+  },
+  brandBadgeSmall: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(212, 175, 55, 0.15)",
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
+    marginBottom: 4,
+    borderWidth: 1,
+    borderColor: "#D4AF3744",
+  },
+  brandBadgeSmallText: {
+    color: "#D4AF37",
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1,
   },
   adminTitleRow: {
     flexDirection: "row",
@@ -830,19 +1090,24 @@ const styles = StyleSheet.create({
   },
   adminTitle: {
     fontSize: 18,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#FFFFFF",
   },
   adminSubtitle: {
     fontSize: 12,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
+  },
+  founderMiniText: {
+    fontSize: 10,
+    color: "#7E7767",
+    marginTop: 4,
   },
   highlightText: {
-    color: "#F5811E",
+    color: "#D4AF37",
     fontWeight: "700",
   },
   logoutButtonSmall: {
-    backgroundColor: "rgba(239, 68, 68, 0.2)",
+    backgroundColor: "rgba(239, 68, 68, 0.15)",
     borderWidth: 1,
     borderColor: "#ef4444",
     paddingHorizontal: 12,
@@ -860,30 +1125,30 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     borderRadius: 12,
     padding: 12,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderLeftWidth: 4,
   },
   statLabel: {
     fontSize: 10,
-    fontWeight: "700",
-    color: "#9FB8BA",
+    fontWeight: "800",
+    color: "#C5BFB0",
   },
   statValue: {
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "900",
     marginTop: 4,
   },
   searchWrapper: {
     marginBottom: 14,
   },
   searchInput: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -891,15 +1156,16 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   userCardItem: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderRadius: 12,
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
   },
   userCardAdmin: {
-    borderColor: "#F5811E",
+    borderColor: "#D4AF37",
+    backgroundColor: "#14120A",
   },
   userCardHeader: {
     flexDirection: "row",
@@ -921,16 +1187,16 @@ const styles = StyleSheet.create({
   },
   userAvatarText: {
     color: "#FFFFFF",
-    fontWeight: "700",
+    fontWeight: "800",
     fontSize: 14,
   },
   userCardName: {
     color: "#FFFFFF",
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "700",
   },
   userCardEmail: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 11,
   },
   roleBadge: {
@@ -940,7 +1206,7 @@ const styles = StyleSheet.create({
   },
   roleBadgeText: {
     fontSize: 10,
-    fontWeight: "700",
+    fontWeight: "800",
   },
   userCardFooter: {
     flexDirection: "row",
@@ -948,17 +1214,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: "#1E4C50",
+    borderTopColor: "#2E2718",
   },
   userMetaText: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#7E7767",
   },
   userMetaVal: {
     color: "#FFFFFF",
   },
   removeUserBtn: {
-    backgroundColor: "rgba(239, 68, 68, 0.2)",
+    backgroundColor: "rgba(239, 68, 68, 0.15)",
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -977,12 +1243,13 @@ const styles = StyleSheet.create({
   },
   greetingTitle: {
     fontSize: 18,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#FFFFFF",
   },
   memberTag: {
     fontSize: 12,
-    color: "#9FB8BA",
+    color: "#D4AF37",
+    fontWeight: "600",
     marginTop: 2,
   },
   topBarIcons: {
@@ -993,11 +1260,11 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     position: "relative",
   },
   notificationDot: {
@@ -1007,7 +1274,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
   },
   streakRow: {
     alignItems: "flex-end",
@@ -1016,42 +1283,42 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#332A15",
   },
   streakNumber: {
-    color: "#F5811E",
-    fontWeight: "800",
+    color: "#D4AF37",
+    fontWeight: "900",
     fontSize: 13,
   },
   streakLabel: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 11,
   },
 
   // Card styles
   cardContainer: {
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
   },
   cardSectionLabel: {
     fontSize: 11,
-    fontWeight: "700",
-    color: "#9FB8BA",
-    letterSpacing: 0.5,
+    fontWeight: "800",
+    color: "#D4AF37",
+    letterSpacing: 1,
     textTransform: "uppercase",
     marginBottom: 10,
   },
   cardTitle: {
     fontSize: 16,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#FFFFFF",
     marginBottom: 12,
   },
@@ -1066,47 +1333,48 @@ const styles = StyleSheet.create({
   },
   workoutTitle: {
     fontSize: 18,
-    fontWeight: "800",
+    fontWeight: "900",
     color: "#FFFFFF",
     marginBottom: 4,
   },
   workoutMeta: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     marginBottom: 12,
   },
   primaryPillBtn: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     borderRadius: 28,
     paddingVertical: 8,
     paddingHorizontal: 16,
     alignSelf: "flex-start",
   },
   primaryPillBtnFull: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     borderRadius: 28,
     paddingVertical: 12,
     alignItems: "center",
     marginTop: 8,
   },
   primaryPillBtnText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: "#000000",
+    fontWeight: "800",
     fontSize: 13,
+    letterSpacing: 0.3,
   },
   workoutImagePlaceholder: {
     width: 100,
     height: 80,
-    backgroundColor: "#3a3a3a",
+    backgroundColor: "#161616",
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     gap: 4,
   },
   placeholderLabel: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 9,
     fontWeight: "700",
     letterSpacing: 0.5,
@@ -1121,10 +1389,10 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#153F42",
+    backgroundColor: "#1E1E1E",
   },
   dotActive: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     width: 16,
   },
 
@@ -1150,30 +1418,32 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 10,
+    borderWidth: 1,
+    borderColor: "#2E2718",
   },
   waterText: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 11,
     fontWeight: "600",
   },
   gifPlaceholderBox: {
     height: 120,
-    backgroundColor: "#3a3a3a",
+    backgroundColor: "#161616",
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     gap: 4,
     marginBottom: 8,
   },
   cardFootnote: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     lineHeight: 14,
   },
 
@@ -1194,7 +1464,7 @@ const styles = StyleSheet.create({
   barTrack: {
     width: 12,
     height: 45,
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderRadius: 6,
     justifyContent: "flex-end",
     overflow: "hidden",
@@ -1204,23 +1474,43 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   dayInitialText: {
-    color: "#9FB8BA",
+    color: "#7E7767",
     fontSize: 11,
     marginTop: 6,
   },
 
   // Announcement
   announcementContent: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#14120A",
     padding: 12,
     borderRadius: 12,
     borderLeftWidth: 3,
-    borderLeftColor: "#F5811E",
+    borderLeftColor: "#D4AF37",
+    borderWidth: 1,
+    borderColor: "#332A15",
+  },
+  announcementHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  announcementAuthor: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  announcementBadge: {
+    color: "#D4AF37",
+    fontSize: 9,
+    fontWeight: "800",
+    textTransform: "uppercase",
   },
   announcementText: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 12,
     lineHeight: 18,
+    fontStyle: "italic",
   },
 
   // Page 3 Progress Header
@@ -1229,7 +1519,7 @@ const styles = StyleSheet.create({
   },
   headerTitleText: {
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "900",
     color: "#FFFFFF",
     letterSpacing: 0.5,
   },
@@ -1252,23 +1542,23 @@ const styles = StyleSheet.create({
   },
   mealPortion: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     marginTop: 2,
   },
   mealAlternative: {
     fontSize: 10,
-    color: "#6E8A8C",
+    color: "#7E7767",
     fontStyle: "italic",
     marginTop: 2,
   },
   mealCalories: {
     fontSize: 12,
-    fontWeight: "700",
-    color: "#F5811E",
+    fontWeight: "800",
+    color: "#D4AF37",
   },
   divider: {
     height: 1,
-    backgroundColor: "#1E4C50",
+    backgroundColor: "#2E2718",
   },
 
   // Graph visualization
@@ -1280,12 +1570,12 @@ const styles = StyleSheet.create({
   },
   chartPlaceholderBox: {
     height: 110,
-    backgroundColor: "#3a3a3a",
+    backgroundColor: "#161616",
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     position: "relative",
     overflow: "hidden",
   },
@@ -1306,7 +1596,7 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
   },
   monthLabelsRow: {
     flexDirection: "row",
@@ -1316,7 +1606,7 @@ const styles = StyleSheet.create({
   },
   monthLabelText: {
     fontSize: 10,
-    color: "#9FB8BA",
+    color: "#7E7767",
   },
 
   // Measurements Grid
@@ -1327,15 +1617,15 @@ const styles = StyleSheet.create({
   },
   measurementCard: {
     width: "48%",
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     padding: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
   },
   measurementLabel: {
     fontSize: 11,
-    color: "#9FB8BA",
+    color: "#C5BFB0",
   },
   measurementValRow: {
     flexDirection: "row",
@@ -1345,7 +1635,7 @@ const styles = StyleSheet.create({
   },
   measurementValue: {
     fontSize: 16,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#FFFFFF",
   },
   changeBadge: {
@@ -1355,7 +1645,8 @@ const styles = StyleSheet.create({
   },
   changeText: {
     fontSize: 10,
-    color: "#9FB8BA",
+    color: "#D4AF37",
+    fontWeight: "700",
   },
 
   // Check-in input
@@ -1365,13 +1656,13 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#9FB8BA",
+    color: "#E0D5B7",
     marginBottom: 4,
   },
   textInput: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -1379,9 +1670,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   pickerSim: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -1389,38 +1680,6 @@ const styles = StyleSheet.create({
   pickerText: {
     color: "#FFFFFF",
     fontSize: 13,
-  },
-
-  // Progress photos
-  photoUploadRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    gap: 8,
-  },
-  photoUploadCol: {
-    flex: 1,
-    alignItems: "center",
-  },
-  photoUploadBox: {
-    width: "100%",
-    aspectRatio: 1,
-    backgroundColor: "#3a3a3a",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#1E4C50",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 4,
-  },
-  photoPlaceholderText: {
-    color: "#9FB8BA",
-    fontSize: 9,
-    fontWeight: "700",
-  },
-  photoLabel: {
-    fontSize: 11,
-    color: "#9FB8BA",
-    marginTop: 4,
   },
 
   // Chat Widget
@@ -1431,19 +1690,19 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#1E4C50",
+    borderBottomColor: "#2E2718",
   },
   coachAvatar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F5811E",
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: "#D4AF37",
     justifyContent: "center",
     alignItems: "center",
   },
   coachAvatarText: {
-    color: "#FFFFFF",
-    fontWeight: "800",
+    color: "#000000",
+    fontWeight: "900",
     fontSize: 14,
   },
   coachInfo: {
@@ -1451,15 +1710,16 @@ const styles = StyleSheet.create({
   },
   coachName: {
     color: "#FFFFFF",
-    fontWeight: "700",
+    fontWeight: "800",
     fontSize: 13,
   },
   coachStatus: {
-    color: "#3DDC97",
+    color: "#D4AF37",
     fontSize: 10,
+    fontWeight: "600",
   },
   chatTimestamp: {
-    color: "#9FB8BA",
+    color: "#7E7767",
     fontSize: 10,
   },
   chatMessagesArea: {
@@ -1472,11 +1732,13 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   coachChatBubble: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     alignSelf: "flex-start",
+    borderWidth: 1,
+    borderColor: "#2E2718",
   },
   userChatBubble: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     alignSelf: "flex-end",
   },
   chatText: {
@@ -1499,7 +1761,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -1511,11 +1773,11 @@ const styles = StyleSheet.create({
   },
   waveBar: {
     width: 3,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#D4AF37",
     borderRadius: 2,
   },
   voiceDuration: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 10,
   },
   chatInputRow: {
@@ -1525,9 +1787,9 @@ const styles = StyleSheet.create({
   },
   chatTextInput: {
     flex: 1,
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     borderWidth: 1,
-    borderColor: "#1E4C50",
+    borderColor: "#2E2718",
     borderRadius: 20,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -1538,23 +1800,26 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     justifyContent: "center",
     alignItems: "center",
   },
 
   // Calendar Sim
   calendarSimBox: {
-    backgroundColor: "#153F42",
+    backgroundColor: "#161616",
     padding: 12,
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#2E2718",
   },
   calendarMonthTitle: {
-    color: "#F5811E",
-    fontWeight: "700",
+    color: "#D4AF37",
+    fontWeight: "800",
     fontSize: 12,
     textAlign: "center",
     marginBottom: 10,
+    letterSpacing: 1,
   },
   calendarGridSim: {
     flexDirection: "row",
@@ -1566,16 +1831,19 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 8,
-    backgroundColor: "#0F3538",
+    backgroundColor: "#0D0D0D",
     justifyContent: "center",
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#2E2718",
   },
   calDayCompleted: {
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
+    borderColor: "#D4AF37",
   },
   calDayToday: {
     borderWidth: 2,
-    borderColor: "#3DDC97",
+    borderColor: "#FFD700",
   },
   calDayText: {
     color: "#FFFFFF",
@@ -1583,14 +1851,188 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  // Notifications Item
+  // PAYMENT & BILLING CARD (NOTIFIES TAB)
+  paymentCard: {
+    backgroundColor: "#0D0D0D",
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: "#D4AF3755",
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+  },
+  paymentCardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 14,
+  },
+  paymentIconBadge: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: "#14120A",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#332A15",
+  },
+  paymentCardTitle: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: "#D4AF37",
+    letterSpacing: 1,
+  },
+  paymentCardPlan: {
+    fontSize: 14,
+    fontWeight: "800",
+    color: "#FFFFFF",
+    marginTop: 2,
+  },
+  activeStatusBadge: {
+    backgroundColor: "rgba(212, 175, 55, 0.15)",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+  },
+  activeStatusText: {
+    color: "#D4AF37",
+    fontSize: 10,
+    fontWeight: "800",
+  },
+  paymentDatesGrid: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 12,
+  },
+  paymentDateBox: {
+    flex: 1,
+    backgroundColor: "#161616",
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#2E2718",
+  },
+  paymentDueBox: {
+    backgroundColor: "#14120A",
+    borderColor: "#D4AF3766",
+  },
+  paymentDateLabel: {
+    fontSize: 9,
+    fontWeight: "800",
+    color: "#7E7767",
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  paymentDueLabel: {
+    fontSize: 9,
+    fontWeight: "800",
+    color: "#D4AF37",
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  paymentDateValue: {
+    fontSize: 13,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+  paymentDueValue: {
+    fontSize: 13,
+    fontWeight: "900",
+    color: "#FFD700",
+  },
+  paymentStatusRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: 4,
+  },
+  paymentCheckIcon: {
+    color: "#D4AF37",
+    fontSize: 10,
+    fontWeight: "bold",
+  },
+  paymentStatusPaid: {
+    color: "#C5BFB0",
+    fontSize: 10,
+    fontWeight: "600",
+  },
+  paymentDueBadge: {
+    marginTop: 4,
+  },
+  paymentDueDays: {
+    color: "#D4AF37",
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  paymentActionsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: "#2E2718",
+  },
+  receiptButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: "#161616",
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#2E2718",
+  },
+  receiptButtonText: {
+    color: "#C5BFB0",
+    fontSize: 11,
+    fontWeight: "600",
+  },
+  managePaymentButton: {
+    backgroundColor: "#D4AF37",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  managePaymentText: {
+    color: "#000000",
+    fontSize: 11,
+    fontWeight: "800",
+  },
+
+  // Notifications Items
   notificationItem: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#1E4C50",
+    borderBottomColor: "#2E2718",
+  },
+  notificationItemGold: {
+    backgroundColor: "rgba(212, 175, 55, 0.05)",
+    marginHorizontal: -8,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+  },
+  notifIconCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "#161616",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#2E2718",
+  },
+  notifIconCircleGold: {
+    backgroundColor: "#D4AF37",
+    borderColor: "#FFD700",
   },
   notifTitle: {
     color: "#FFFFFF",
@@ -1598,12 +2040,13 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   notifDesc: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 11,
     marginTop: 2,
+    lineHeight: 15,
   },
   notifTime: {
-    color: "#6E8A8C",
+    color: "#7E7767",
     fontSize: 10,
   },
 
@@ -1613,31 +2056,73 @@ const styles = StyleSheet.create({
     marginVertical: 16,
   },
   userAvatarLarge: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: "#F5811E",
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    backgroundColor: "#D4AF37",
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 10,
+    shadowColor: "#D4AF37",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   avatarTextLarge: {
-    color: "#FFFFFF",
-    fontSize: 24,
-    fontWeight: "800",
+    color: "#000000",
+    fontSize: 28,
+    fontWeight: "900",
   },
   profileName: {
     color: "#FFFFFF",
     fontSize: 18,
-    fontWeight: "700",
+    fontWeight: "800",
   },
   profileEmail: {
-    color: "#9FB8BA",
+    color: "#C5BFB0",
     fontSize: 12,
     marginTop: 2,
   },
+  profileTierBadge: {
+    backgroundColor: "#14120A",
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
+    marginTop: 8,
+  },
+  profileTierText: {
+    color: "#D4AF37",
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1,
+  },
+  profileDetailsBox: {
+    backgroundColor: "#161616",
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: "#2E2718",
+    marginVertical: 12,
+    gap: 8,
+  },
+  profileDetailRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  profileDetailLabel: {
+    color: "#7E7767",
+    fontSize: 12,
+  },
+  profileDetailVal: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "600",
+  },
   logoutButtonFull: {
-    backgroundColor: "rgba(239, 68, 68, 0.2)",
+    backgroundColor: "rgba(239, 68, 68, 0.15)",
     borderWidth: 1,
     borderColor: "#ef4444",
     paddingVertical: 12,
@@ -1645,17 +2130,22 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 10,
   },
+  logoutButtonFullText: {
+    color: "#fca5a5",
+    fontWeight: "700",
+    fontSize: 13,
+  },
 
-  // Fixed Bottom Navigation Bar
+  // Fixed Bottom Navigation Bar (Black & Gold)
   bottomNavBar: {
     position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
     height: 65,
-    backgroundColor: "#0B2A2E",
+    backgroundColor: "#0A0A0A",
     borderTopWidth: 1,
-    borderTopColor: "#1E4C50",
+    borderTopColor: "#2E2718",
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
@@ -1670,21 +2160,21 @@ const styles = StyleSheet.create({
   },
   navLabel: {
     fontSize: 9,
-    fontWeight: "700",
+    fontWeight: "800",
     letterSpacing: 0.3,
     marginTop: 2,
   },
   navLabelActive: {
-    color: "#F5811E",
+    color: "#D4AF37",
   },
   navLabelInactive: {
-    color: "#9FB8BA",
+    color: "#7E7767",
   },
   activeDotUnderline: {
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: "#F5811E",
+    backgroundColor: "#D4AF37",
     marginTop: 2,
   },
 });
